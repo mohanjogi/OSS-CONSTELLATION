@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSS Constellation — the open-source network, mapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="starfield" id="starfield"></div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">OSS Constellation</span>
+    </div>
+    <nav class="stat-strip" id="statStrip" aria-live="polite">
+      <span class="stat-loading">reading the sky…</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">a map of who builds with whom</p>
+      <h1>Every star is a developer.<br>Every line, a collaboration.</h1>
+      <p class="lede">
+        Built on real GitHub data, loaded into <strong>CognoDB</strong> as a graph: developers,
+        repositories, languages, contributions and follows. Search a developer to see their
+        neighborhood light up.
+      </p>
+      <form class="search-form" id="searchForm" autocomplete="off">
+        <input type="text" id="searchInput" placeholder="Search a developer or repository…" aria-label="Search">
+        <button type="submit">Chart it</button>
+      </form>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+  </section>
+
+  <section class="graph-stage wrap" id="graphStage">
+    <div class="stage-header">
+      <h2 id="stageTitle">The whole sky</h2>
+      <p class="stage-sub" id="stageSub">A sample of the loaded network. Click a star to focus it.</p>
+    </div>
+    <div class="graph-frame">
+      <svg id="graphSvg" role="img" aria-label="Force-directed graph of developers, repositories and languages"></svg>
+      <div class="graph-empty" id="graphEmpty" hidden>
+        <p><strong>No data yet.</strong></p>
+        <p>Run <code>npm run seed</code> after configuring your CognoDB connection in <code>.env</code>.</p>
+      </div>
+      <div class="graph-loading" id="graphLoading">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Charting the network…</p>
+      </div>
+      <div class="graph-error" id="graphError" hidden></div>
+    </div>
+    <div class="legend">
+      <span><i class="dot dot-dev"></i> Developer</span>
+      <span><i class="dot dot-repo"></i> Repository</span>
+      <span><i class="dot dot-lang"></i> Language</span>
+    </div>
+  </section>
+
+  <section class="queries wrap">
+    <h2>Three questions a table can't answer easily</h2>
+    <p class="section-sub">Each of these is a single Cypher traversal. In a relational schema, each would mean a self-join, a recursive CTE, or both.</p>
+
+    <div class="query-grid">
+
+      <article class="query-card" id="pathCard">
+        <h3><span class="q-index">01</span> How are two developers connected?</h3>
+        <p>Shortest path through shared repositories and follow relationships, up to 6 hops.</p>
+        <form class="query-form" id="pathForm" autocomplete="off">
+          <input type="text" id="pathFrom" placeholder="from (login)" required>
+          <span class="arrow">→</span>
+          <input type="text" id="pathTo" placeholder="to (login)" required>
+          <button type="submit">Find path</button>
+        </form>
+        <div class="query-result" id="pathResult"></div>
+      </article>
+
+      <article class="query-card" id="recCard">
+        <h3><span class="q-index">02</span> What might you want to contribute to next?</h3>
+        <p>Repositories your collaborators work on that you don't — ranked by how many of them overlap with you.</p>
+        <form class="query-form" id="recForm" autocomplete="off">
+          <input type="text" id="recLogin" placeholder="developer login" required>
+          <button type="submit">Recommend</button>
+        </form>
+        <div class="query-result" id="recResult"></div>
+      </article>
+
+      <article class="query-card" id="bridgeCard">
+        <h3><span class="q-index">03</span> Who bridges two language communities?</h3>
+        <p>Developers who contribute to repositories in both languages — the people connecting two ecosystems.</p>
+        <form class="query-form" id="bridgeForm" autocomplete="off">
+          <select id="bridgeA"></select>
+          <span class="arrow">↔</span>
+          <select id="bridgeB"></select>
+          <button type="submit">Find bridges</button>
+        </form>
+        <div class="query-result" id="bridgeResult"></div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer wrap">
+  <p>OSS Constellation · a graph-native exploration of the open-source contributor network · backed by CognoDB</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
