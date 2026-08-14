@@ -210,6 +210,20 @@ process serving both the API and the static client, so there's nothing else to c
 ---
 
 ## Screenshots
+<img width="1792" height="1120" alt="Screenshot 2026-08-14 at 6 07 37 PM" src="https://github.com/user-attachments/assets/0caedb3f-57a4-4039-83c0-5f7be1c8f923" />
+<img width="1792" height="1120" alt="Screenshot 2026-08-14 at 6 20 37 PM" src="https://github.com/user-attachments/assets/f1895736-9904-4c2a-ad45-6c26d8719df1" />
+<img width="1792" height="1120" alt="Screenshot 2026-08-14 at 6 20 48 PM" src="https://github.com/user-attachments/assets/c74aa797-5427-4f00-9af9-ea27046f8ba2" />
+<img width="1792" height="1120" alt="Screenshot 2026-08-14 at 6 20 55 PM" src="https://github.com/user-attachments/assets/579927a5-783e-43c0-95ae-fa74583e6097" />
+<img width="1792" height="1120" alt="Screenshot 2026-08-14 at 6 21 50 PM" src="https://github.com/user-attachments/assets/92225af0-9c6b-4024-ba0e-e61f7bd6b201" />
+<img width="435" height="508" alt="Screenshot 2026-08-14 at 6 24 19 PM" src="https://github.com/user-attachments/assets/782494cd-6dee-40da-bd23-0cdeffcceca6" />
+<img width="375" height="501" alt="Screenshot 2026-08-14 at 6 24 39 PM" src="https://github.com/user-attachments/assets/d6024737-46ec-438c-b907-a1fbe7068f70" />
+<img width="302" height="195" alt="Screenshot 2026-08-14 at 6 25 37 PM" src="https://github.com/user-attachments/assets/1be6ea32-0d2e-4e32-afde-4c75b3123ad6" />
+<img width="609" height="665" alt="Screenshot 2026-08-14 at 6 25 53 PM" src="https://github.com/user-attachments/assets/a1d93fe7-3d35-4d69-95a2-9bdc0f65c71d" />
+
+
+
+
+
 
 _Add screenshots of the running app here after seeding your instance — the search flow, the
 constellation graph, and each of the three query cards._
